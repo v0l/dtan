@@ -7,7 +7,7 @@ Checks after each landing: `bun test` (36 pass at the end), `bun run build`, and
 ## How it deploys
 
 - `.github/workflows/docker-build.yml` on push to main: builds `voidic/dtan:latest` (nginx, `Dockerfile`) and `voidic/dtan:latest-ssr` (`Dockerfile.ssr`, Rust server on the `voidic/nostr-ssr` base, amd64 and arm64).
-- k8s: `~/git/v0l-k8s/v0l/dtan-ssr.yaml` runs `voidic/dtan:latest-ssr` with `imagePullPolicy: Always`, serving dtan.xyz. `dtan.yaml` runs the older nginx and relay images.
+- k8s: `v0l/dtan-ssr.yaml` in the private manifests repo runs `voidic/dtan:latest-ssr` with `imagePullPolicy: Always`, serving dtan.xyz. `dtan.yaml` runs the older nginx and relay images.
 - To deploy: wait for the Docker build run on main to finish, then `kubectl -n v0l rollout restart deploy/dtan-ssr`.
 - `nsite.yml` is a separate workflow and was already failing before these PRs.
 
