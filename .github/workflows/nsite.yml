@@ -29,8 +29,13 @@ jobs:
       - name: Build
         run: bun run build
 
+      # Deno must be 2.x: setup-deno@v1 otherwise installs 1.46.3, which
+      # rejects the exports map of @noble/hashes 1.8.0 (ERR_PACKAGE_PATH_NOT_EXPORTED
+      # for ./utils) when nsyte imports it.
       - name: Setup Deno
         uses: denoland/setup-deno@v1
+        with:
+          deno-version: v2.5.4
 
       # The published package (@jsr/nsyte__cli) has no `bin` entry: it ships an
       # ESM entry at src/cli.js and calls Deno.args/Deno.exit. So `bunx nsyte`
