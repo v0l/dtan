@@ -72,3 +72,97 @@
   width: 40px;
   text-align: center;
 }
+
+@media (max-width: 640px) {
+  .torrent-list,
+  .torrent-list tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .torrent-list thead {
+    display: none;
+  }
+
+  .torrent-list tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #222;
+  }
+
+  .torrent-list td,
+  .torrent-list td:nth-child(n) {
+    display: block;
+    width: auto;
+    max-width: none;
+    border: none;
+    padding: 0;
+    text-align: left;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .torrent-list td:nth-child(2) {
+    order: 1;
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .torrent-list td:nth-child(4),
+  .torrent-list td:nth-child(6),
+  .torrent-list td:nth-child(7),
+  .torrent-list td:nth-child(8) {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .torrent-list td:nth-child(4) {
+    order: 2;
+  }
+
+  .torrent-list td:nth-child(6) {
+    order: 3;
+  }
+
+  .torrent-list td:nth-child(7) {
+    order: 4;
+  }
+
+  .torrent-list td:nth-child(8) {
+    order: 5;
+  }
+
+  .torrent-list td:nth-child(5) {
+    order: 6;
+    flex: 1 1 100%;
+  }
+
+  .torrent-list td:nth-child(5) > div {
+    display: inline-flex;
+    vertical-align: middle;
+  }
+
+  .torrent-list td:nth-child(3) {
+    order: 6;
+  }
+
+  .torrent-list td:nth-child(1) {
+    order: 7;
+    flex: 1 1 auto;
+    font-size: 12px;
+  }
+
+  .torrent-list td:nth-child(9) {
+    order: 7;
+    margin-left: auto;
+  }
+
+  .torrent-list td[data-label]::before {
+    content: attr(data-label) ": ";
+    color: #737373;
+  }
+}

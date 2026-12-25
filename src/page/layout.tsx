@@ -42,7 +42,7 @@ export function Layout() {
 
   return (
     <div className="mx-auto px-2">
-      <header className="flex gap-4 items-center pt-4 pb-6">
+      <header className="flex flex-wrap gap-4 items-center pt-4 pb-6">
         <Link to={"/"} className="flex gap-2 items-center">
           <img src="/logo_256.jpg" className="rounded-full" height={40} width={40} />
           <h1 className="font-bold uppercase">dtan.xyz</h1>
