@@ -167,13 +167,13 @@ function TorrentTableEntry({
         <TagList torrent={torrent} />
       </td>
       <td className="break-words">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 min-w-0 flex-wrap">
           {isDuplicate && (
             <span className="bg-red-200 text-red-800 text-xs px-2 py-1 rounded font-bold uppercase">
               duplicate:{item.id.slice(-8)}
             </span>
           )}
-          <Link to={`/e/${NostrLink.fromEvent(item).encode()}`} state={item}>
+          <Link to={`/e/${NostrLink.fromEvent(item).encode()}`} state={item} className="min-w-0 break-words max-w-full">
             {torrent.title?.trim() || "Untitled"}
           </Link>
         </div>
