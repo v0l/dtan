@@ -80,7 +80,7 @@ export function TorrentList({
         </tbody>
       </table>
       {!showAll && (
-        <div className="flex items-center justify-between py-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 py-4">
           <div className="text-sm text-neutral-400">
             Showing {startIndex + 1}-{endIndex} of {filteredTorrents.length} torrents
           </div>
@@ -156,7 +156,7 @@ function TorrentTableEntry({
 
   return (
     <tr className="hover:bg-indigo-800">
-      <td className="text-indigo-300">
+      <td className="text-indigo-300" data-label="Category">
         <TagList torrent={torrent} />
       </td>
       <td className="break-words">
@@ -178,8 +178,10 @@ function TorrentTableEntry({
           </Link>
         )}
       </td>
-      <td className="text-neutral-300">{formatDate(torrent.publishedAt)}</td>
-      <td>
+      <td className="text-neutral-300" data-label="Uploaded">
+        {formatDate(torrent.publishedAt)}
+      </td>
+      <td data-label="Magnet">
         <div className="flex items-center gap-2">
           <Link to={torrent.magnetLink} title="Magnet Link">
             <MagnetIcon />
@@ -192,9 +194,15 @@ function TorrentTableEntry({
           )}
         </div>
       </td>
-      <td className="whitespace-nowrap text-right text-neutral-300">{FormatBytes(torrent.totalSize)}</td>
-      <td className="swarm-cell text-green-400">{stats ? stats.seeds : "-"}</td>
-      <td className="swarm-cell text-yellow-400">{stats ? stats.leeches : "-"}</td>
+      <td className="whitespace-nowrap text-right text-neutral-300" data-label="Size">
+        {FormatBytes(torrent.totalSize)}
+      </td>
+      <td className="swarm-cell text-green-400" data-label="Seeds">
+        {stats ? stats.seeds : "-"}
+      </td>
+      <td className="swarm-cell text-yellow-400" data-label="Leeches">
+        {stats ? stats.leeches : "-"}
+      </td>
       <td className="text-indigo-300">
         <Link to={`/p/${NostrLink.publicKey(item.pubkey).encode()}`}>
           <ProfileImage pubkey={item.pubkey} size={22} />
