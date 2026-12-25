@@ -25,9 +25,6 @@ export function CategoryPage() {
     noindex: !chain,
   });
 
-  const tags = useMemo(() => (path.length === 1 ? path : []), [path]);
-  const labels = useMemo(() => (path.length > 1 ? [`tcat:${path.join(",")}`] : []), [path]);
-
   if (!chain) {
     setStatus(404);
     return <NotFoundPage />;
@@ -52,7 +49,7 @@ export function CategoryPage() {
           ))}
         </div>
       )}
-      <TorrentResults tags={tags} labels={labels} />
+      <TorrentResults categoryPath={path} />
     </div>
   );
 }

@@ -11,7 +11,7 @@ export function HomePage() {
         Browse Torrents
       </Link>
       {Categories.map((category) => (
-        <CategoryLatestTorrents key={category.tag} tags={[category.tag]} title={category.name} limit={10} />
+        <CategoryLatestTorrents key={category.tag} path={[category.tag]} title={category.name} limit={10} />
       ))}
     </div>
   );

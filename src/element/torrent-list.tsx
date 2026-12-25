@@ -59,6 +59,9 @@ export function TorrentList({
           )}
         </div>
       )}
+      {filteredTorrents.length === 0 && !showAll && (
+        <p className="text-neutral-400 py-4">No torrents have been published in this category yet.</p>
+      )}
       <table className="torrent-list">
         <thead>
           <tr className="h-8">
@@ -81,9 +84,11 @@ export function TorrentList({
       </table>
       {!showAll && (
         <div className="flex items-center justify-between py-4">
-          <div className="text-sm text-neutral-400">
-            Showing {startIndex + 1}-{endIndex} of {filteredTorrents.length} torrents
-          </div>
+          {filteredTorrents.length > 0 && (
+            <div className="text-sm text-neutral-400">
+              Showing {startIndex + 1}-{endIndex} of {filteredTorrents.length} torrents
+            </div>
+          )}
           <div className="flex items-center gap-2">
             <button
               onClick={() => setPageNum(Math.max(0, pageNum - 1))}
@@ -92,9 +97,11 @@ export function TorrentList({
             >
               Previous
             </button>
-            <span className="text-sm text-neutral-400">
-              Page {pageNum + 1} of {totalPages}
-            </span>
+            {totalPages > 0 && (
+              <span className="text-sm text-neutral-400">
+                Page {pageNum + 1} of {totalPages}
+              </span>
+            )}
             <button
               onClick={() => setPageNum(Math.min(totalPages - 1, pageNum + 1))}
               disabled={pageNum >= totalPages - 1}

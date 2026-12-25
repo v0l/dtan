@@ -1,24 +1,18 @@
 import { useMemo } from "react";
-import { RequestBuilder } from "@snort/system";
-import { SSRKeepAlive, TorrentKind } from "../const";
 import { useRequestBuilder } from "../hooks/nostr";
 import { TorrentList } from "./torrent-list";
+import { buildCategoryRequest, filterCategoryEvents } from "../category";
 
 interface CategoryLatestTorrentsProps {
-  tags: string[];
+  path: Array<string>;
   title: string;
   limit?: number;
 }
 
-export function CategoryLatestTorrents({ tags, title, limit = 10 }: CategoryLatestTorrentsProps) {
-  const sub = useMemo(() => {
-    const rb = new RequestBuilder(`torrents:latest:${tags.join(":")}`).withOptions({ keepAlive: SSRKeepAlive });
-    rb.withFilter().kinds([TorrentKind]).tag("t", tags).limit(limit);
-    return rb;
-  }, [tags, limit]);
-
+export function CategoryLatestTorrents({ path, title, limit = 10 }: CategoryLatestTorrentsProps) {
+  const sub = useMemo(() => buildCategoryRequest(path, limit), [path, limit]);
   const latest = useRequestBuilder(sub);
-  const limitedResults = useMemo(() => latest.slice(0, limit), [latest, limit]);
+  const limitedResults = useMemo(() => filterCategoryEvents(latest, path).slice(0, limit), [latest, path, limit]);
 
   return (
     <div className="flex flex-col gap-2">

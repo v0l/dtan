@@ -7,6 +7,7 @@ import { useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import useSearch from "../hooks/search";
 import { useHead } from "../ssr";
+import { buildCategoryRequest, filterCategoryEvents } from "../category";
 
 export function SearchPage() {
   const { term, tags, labels } = useSearch();
@@ -26,10 +27,23 @@ export function SearchPage() {
   );
 }
 
-export function TorrentResults({ term, tags, labels }: { term?: string; tags: string[]; labels: string[] }) {
+export function TorrentResults({
+  term,
+  tags = [],
+  labels = [],
+  categoryPath,
+}: {
+  term?: string;
+  tags?: string[];
+  labels?: string[];
+  categoryPath?: Array<string>;
+}) {
   const { relays } = useRelays();
   const location = useLocation();
   const rb = useMemo(() => {
+    if (categoryPath) {
+      return buildCategoryRequest(categoryPath);
+    }
     const q = location.search;
     const rb = new RequestBuilder(`search:${q}+${term}`).withOptions({ keepAlive: SSRKeepAlive });
     const f = rb
@@ -49,9 +63,13 @@ export function TorrentResults({ term, tags, labels }: { term?: string; tags: st
       f.tag("i", labels);
     }
     return rb;
-  }, [term, tags, labels]);
+  }, [term, tags, labels, categoryPath]);
 
   const data = useRequestBuilder(rb);
+  const items = useMemo(
+    () => (categoryPath ? filterCategoryEvents(data, categoryPath) : data),
+    [data, categoryPath],
+  );
 
-  return <TorrentList items={data} />;
+  return <TorrentList items={items} />;
 }
