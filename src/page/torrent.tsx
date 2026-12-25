@@ -1,7 +1,7 @@
 import { unwrap } from "@snort/shared";
 import { NostrLink, RequestBuilder, TaggedNostrEvent, tryParseNostrLink } from "@snort/system";
 import { useRequestBuilder, useUserProfile } from "../hooks/nostr";
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { FormatBytes, IsSSR, SSRKeepAlive, TorrentKind, formatDateTime } from "../const";
 import { ProfileImage } from "../element/profile-image";
 import { useLogin } from "../login";
@@ -9,7 +9,7 @@ import { Button } from "../element/button";
 import { Comments } from "../element/comments";
 import { NostrTorrent } from "../nostr-torrent";
 import CopyIcon from "../element/icon/copy";
-import MagnetIcon from "../element/icon/magnet";
+import { MagnetButton, copyText } from "../element/magnet-button";
 import ZapIcon from "../element/icon/zap";
 import { useState } from "react";
 import { SendZaps } from "../element/zap";
@@ -109,12 +109,7 @@ export function TorrentDetail({ item }: { item: TaggedNostrEvent }) {
               Zap
             </Button>
           )}
-          <Link to={torrent.magnetLink}>
-            <Button type="primary" className="flex gap-1 items-center">
-              <MagnetIcon />
-              Get this torrent
-            </Button>
-          </Link>
+          <MagnetButton magnet={torrent.magnetLink} />
           {item.pubkey == login?.publicKey && (
             <Button type="danger" onClick={deleteTorrent}>
               Delete
@@ -131,7 +126,7 @@ export function TorrentDetail({ item }: { item: TaggedNostrEvent }) {
         <ProfileImage pubkey={item.pubkey} withName={true} />
         <div className="text-2xl">{torrent.title}</div>
       </div>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {detailSection()}
         <TorrentFileList torrent={torrent} />
       </div>
@@ -173,7 +168,7 @@ export function TorrentDetail({ item }: { item: TaggedNostrEvent }) {
         <Button
           type="secondary"
           onClick={async () => {
-            await navigator.clipboard.writeText(JSON.stringify(item, undefined, 2));
+            await copyText(JSON.stringify(item, undefined, 2));
           }}
           className="flex gap-1 items-center"
         >
